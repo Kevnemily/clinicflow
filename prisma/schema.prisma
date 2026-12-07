@@ -40,3 +40,8 @@ model Appointment {
 
   @@index([doctorId, startsAt])
 }
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
