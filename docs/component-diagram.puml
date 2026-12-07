@@ -1,0 +1,35 @@
+@startuml
+title Clinic Appointment System - UML Component Diagram
+skinparam componentStyle uml2
+
+package "Next.js (platform)" {
+  [UI Pages\n(React)] as UI
+  [API Routes\n(/api/*)] as API
+}
+
+package "New components" #E0F2F1 {
+  [Application Services] as SVC
+  [Scheduling Engine] as ENG
+  [Error Handling Layer] as ERR
+}
+
+package "Reused components" #FFF8E1 {
+  [Zod] as ZOD
+  [bcryptjs] as BC
+  [Prisma Client] as PRI
+  [pdf-lib] as PDF
+}
+
+UI ..> API : HTTP / JSON
+API ..> SVC : IAppService\n(registerUser, bookAppointment, ...)
+API ..> ERR : IErrorMapper\n(toErrorResponse)
+SVC ..> ZOD : ISchema\n(safeParse)
+SVC ..> BC : IAuth\n(hashPassword, verifyPassword)
+SVC ..> PRI : IRepository\n(CRUD, $transaction)
+SVC ..> PDF : IDocument\n(generateSlip)
+SVC ..> ENG : ISlotRules\n(validateSlot, assertSlotFree)
+ENG ..> SVC : ISlotRepository\n(findOverlapping)
+SVC ..> ERR : guard(component, fn)
+database "Neon PostgreSQL\n(hosted)" as NEON
+PRI ..> NEON : PostgreSQL protocol (TLS)
+@enduml
