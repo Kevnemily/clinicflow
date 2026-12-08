@@ -5,7 +5,7 @@
  *   bcryptjs (passwords) and pdf-lib (slips) are called through guard().
  * Route handlers stay thin and tests call these functions directly.
  */
-import type { Prisma } from "@prisma/client";
+import type { Prisma } from "../generated/prisma/client";
 import { prisma } from "./db";
 import { hashPassword, verifyPassword } from "./passwords";
 import {
