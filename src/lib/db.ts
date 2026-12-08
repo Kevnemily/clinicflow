@@ -3,10 +3,12 @@ import { PrismaNeon } from "@prisma/adapter-neon";
 import { neonConfig } from "@neondatabase/serverless";
 import ws from "ws";
 
-// Set up WebSocket constructor in Node.js environment
+// Required for WebSocket connections in Node.js environment
 neonConfig.webSocketConstructor = ws;
 
 const connectionString = process.env.DATABASE_URL!;
+
+// Key: pass the connection string directly to the Adapter
 const adapter = new PrismaNeon({ connectionString });
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
