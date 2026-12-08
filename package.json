@@ -20,11 +20,13 @@
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^2.4.3",
+    "bufferutil": "^4.2.0",
     "dotenv": "^16.4.5",
     "next": "^14.2.18",
     "pdf-lib": "^1.17.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "utf-8-validate": "^6.1.0",
     "ws": "^8.23.1",
     "zod": "^3.23.8"
   },
